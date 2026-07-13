@@ -1,0 +1,332 @@
+/* ==========================================
+   1. DESIGN SYSTEM & VARIABLES
+   ========================================== */
+:root {
+    /* Color Scheme - Custom Creative Palette */
+    --bg-main: #0a0a0c;          /* Deep rich background */
+    --bg-surface: #121216;       /* Card and header background */
+    --text-primary: #ffffff;     /* Sharp crisp headings */
+    --text-secondary: #94a3b8;   /* Readable soft gray for body copy */
+    
+    /* UI Brand Accents */
+    --accent-brand: #7c3aed;     /* Electric Purple for highlights */
+    --accent-glow: #3b82f6;      /* Cool Blue accent */
+    --accent-action: #ff4b5c;    /* Vibrant Coral for high-contrast buttons */
+    
+    /* Layout & Spacing */
+    --border-ui: rgba(255, 255, 255, 0.06);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================
+   2. GLOBAL STYLES & RESET
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ==========================================
+   3. NAVIGATION HEADER
+   ========================================== */
+header {
+    background-color: rgba(10, 10, 12, 0.8);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-ui);
+}
+
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.logo span {
+    color: var(--accent-action);
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+.nav-links a:hover {
+    color: var(--text-primary);
+}
+
+/* ==========================================
+   4. HERO SECTION
+   ========================================== */
+.hero {
+    padding: 120px 0 100px 0;
+    text-align: center;
+}
+
+.experience-badge {
+    background: linear-gradient(90deg, rgba(124,58,237,0.15) 0%, rgba(59,130,246,0.15) 100%);
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    color: #a78bfa;
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    max-width: 900px;
+    margin: 0 auto 24px auto;
+}
+
+.hero h1 span {
+    background: linear-gradient(135deg, var(--accent-brand), var(--accent-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    color: var(--text-secondary);
+    font-size: 1.25rem;
+    max-width: 640px;
+    margin: 0 auto 40px auto;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--accent-action);
+    color: #ffffff;
+    padding: 14px 36px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 4px 20px rgba(255, 75, 92, 0.25);
+    transition: var(--transition-smooth);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 24px rgba(255, 75, 92, 0.4);
+    background-color: #f83649;
+}
+
+/* ==========================================
+   5. CORE SERVICES
+   ========================================== */
+.section-padding {
+    padding: 100px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.section-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+}
+
+.service-card {
+    background-color: var(--bg-surface);
+    padding: 48px 36px;
+    border-radius: 16px;
+    border: 1px solid var(--border-ui);
+    transition: var(--transition-smooth);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(124, 58, 237, 0.4);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.service-icon {
+    font-size: 2.2rem;
+    color: var(--accent-brand);
+    margin-bottom: 24px;
+    display: inline-block;
+}
+
+.service-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    font-weight: 700;
+}
+
+.service-card p {
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+}
+
+/* ==========================================
+   6. PORTFOLIO SHOWCASE
+   ========================================== */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 32px;
+}
+
+.portfolio-card {
+    background-color: var(--bg-surface);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-ui);
+    transition: var(--transition-smooth);
+}
+
+.portfolio-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
+.portfolio-img-container {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    background: #1e1e24;
+}
+
+.portfolio-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.portfolio-card:hover img {
+    transform: scale(1.05);
+}
+
+.portfolio-meta {
+    padding: 28px;
+}
+
+.portfolio-category {
+    color: var(--accent-glow);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.portfolio-meta h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+/* ==========================================
+   7. FOOTER & CONTACT
+   ========================================== */
+footer {
+    background-color: var(--bg-surface);
+    padding: 80px 0 40px 0;
+    text-align: center;
+    border-top: 1px solid var(--border-ui);
+}
+
+.footer-content h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.footer-content p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 32px;
+}
+
+.email-link {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 700;
+    border-bottom: 2px dashed var(--accent-action);
+    padding-bottom: 4px;
+    transition: var(--transition-smooth);
+}
+
+.email-link:hover {
+    color: var(--accent-action);
+}
+
+.copyright {
+    margin-top: 80px;
+    font-size: 0.85rem;
+    color: #52525b;
+}
+
+/* ==========================================
+   8. RESPONSIVE DESIGN MEDIA QUERIES
+   ========================================== */
+@media (max-width: 992px) {
+    .hero h1 { font-size: 3.2rem; }
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { padding: 80px 0 60px 0; }
+    .hero h1 { font-size: 2.6rem; }
+    .hero p { font-size: 1.1rem; }
+    .section-padding { padding: 60px 0; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+}
